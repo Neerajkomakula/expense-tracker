@@ -193,7 +193,7 @@ function renderExpenses(expenses) {
 
   if (!expenses.length) {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td colspan="5" class="empty-state">No expenses found.</td>`;
+    tr.innerHTML = `<td colspan="5" class="empty-state">No expenses found. Click "+ Add Expense" to get started.</td>`;
     tbody.appendChild(tr);
     return;
   }
