@@ -1,0 +1,123 @@
+
+User Story
+You are on a team building a small personal finance tool.
+As a user, I can record and review my personal expenses so I can understand
+where my money is going.
+This tool is assumed to be used in real-world conditions (unreliable networks,
+browser refreshes, retries).
+Acceptance criteria (for this exercise):
+1. User can create a new expense entry with amount, category, description,
+2. User can view a list of expenses. (intitial table shows the last 10 expenses per page in the table)
+3. User can filter expenses by category. (add an drop down to select the category, show all the uniue categories in the drop down and an all option,
+default selection will be all categories)
+4. User can sort expenses by date (newest first)(give an button to sort up/down on click shpowing the icon also on how it will be sorted).
+check with date given, not with the exact time(becsause checking on time we cannot gurantee that it is a duplicate record)
+5. User can see a simple total of expenses for the current list (e.g., “Total:
+₹X”).
+Aim for production-like quality while keeping the feature set small.
+
+You are responsible for a minimal full-stack Expense Tracker: a backend API 
+and a simple frontend UI. 
+Assume this is something you might extend and maintain over time, not a
+
+
+throwaway prototype.
+
+Backend (Required)
+Implement a small API that supports:
+POST /expenses
+Create a new expense.
+Request body should include: amount, category, description, date.
+
+-- please use html , cdd and js for this
+-- please use nodejs expressjs as backend language
+-- use mongo db as Database 
+please check and install all the necessary things that are missing in the system like mongodb and nodejs expresss
+
+
+The API should behave correctly even if the client retries the same request
+due to network issues or page reloads.
+GET /expenses
+Return a list of expenses.
+Support optional query parameters:
+category (filter by category)
+sort=date_desc (sort by date, newest first)
+
+Data model (minimum):
+id
+amount (use an appropriate type for real money)
+category
+description
+date
+created_at
+You can choose any reasonable persistence mechanism (mongo i suggest or please choose which setup can make our work fast).
+
+Frontend (Required)
+Implement a simple web UI that talks to your API:
+A form to add a new expense (amount, category, description, date).
+A list/table of existing expenses.
+Controls to:
+Filter by category.
+Sort by date (newest first).
+Display the total amount of the currently visible expenses (after
+filters/sorting).
+Assume users may:
+
+
+Click submit multiple times (handle this , we may also add category,amount and show a pop up if the same details are added within an time period like 30 mins)
+Refresh the page after submitting
+Experience slow or failed API responses (
+we will show a limit of 10 transaction per page.
+in this case util and unless there is a update to the categories table ,
+we can use an in memory db like redies(currently store in the DB only we can implement this later) maybe till the user want data from last 10 pages in the table
+and if the users request for 11th page or so we can hit DB for the data
+)
+Keep styling simple; focus on correctness and clarity.
+
+
+
+0. lets discuss on the system design principles we can follow for this like stratergy, factory to create the new expence
+please try to follow the suggestion below each point, please let me know if any thing can be done in more simple way which can more simple and easy our work
+1. User can create a new expense entry with amount, category, description,and date.
+please shoe add expence button which should open a form 
+asking for all the details like category
+give an radio option at first asking to choose existing category / new category 
+if choosen existing category, show a dropdown of all the unique categories that are present in the DB
+if choosen createm, show the textbox to take the category name (add a validation to this category if it contains special cases and take user permission before accepting it when clicked on add expence)
+for taking the time as an input also, show a radio which asks the user to select current time(default time)
+or custom time , where user can specify the time intht input field
+add all the possible validations here add a 2 layer acceptence here where after entering the custom date and time like "are you sure to procced with this date and time"
+-- make the category in the lower case and store the description in the style given by the user
+-- show the category in the camel case while showing in the table
+
+2. User can view a list of expenses. (intitial table shows the last 10 expenses per page in the table)
+(as the discription of some of the details can be big show a only starting part of the discription)
+(each row in the table should be clickable, on click a model with close button on the top should be visible which shows the complete information of the expense
+like detailed information for each section like category, amount , date of the transaction in DD/MM/YYYY and time section which shows timea and lastly discription
+and a delete expense button aswell which will delete the expense and reloads the table with the correct data
+)
+
+3. User can filter expenses by category. (add an drop down to select the category, show all the uniue categories in the drop down and an all option,
+default selection will be all categories)
+
+i feel that there should be a category table
+when ever there is a 
+category table :
+{
+    type : 'category_name'
+    active : true/false
+}
+//with index : {category : 1, active : -1}
+when ever there is add expence check and add if category record is not present
+when ever there is a delete expence , get the count from the expence table and unset the flag in the category table
+show the delete category as well , where a model will get opened to select the items which have the active= false;
+if there are no such categories please show no categories exists with 0 expences taged to it
+4. User can sort expenses by date (newest first)(give an button to sort up/down on click shpowing the icon also on how it will be sorted).
+-- we can create an index for like (category : 1, date : -1) and (id : 1)
+(category : 1, amount : 1, date : 1) -- before adding any new category try to get the expences with these details and try to check if there are any duplicates for the date give 
+check with date given, not with the exact time(becsause checking on time we cannot gurantee that it is a duplicate record)
+5. User can see a simple total of expenses for the current list (e.g., “Total:
+₹X”).
+
+The API should behave correctly even if the client retries the same request
+due to network issues or page reloads. (im not able to think on how we can handle this please suggest a simple approach which can help us)
