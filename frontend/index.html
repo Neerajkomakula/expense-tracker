@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="header-inner">
+      <h1>Expense Tracker</h1>
+      <div class="header-actions">
+        <button class="btn btn-secondary" id="manageCategoriesBtn">Manage Categories</button>
+        <button class="btn btn-primary" id="addExpenseBtn">+ Add Expense</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <main>
+
+    <!-- Controls bar -->
+    <div class="controls-bar">
+      <div class="control-group">
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter">
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <button class="btn btn-sort" id="sortDateBtn" title="Currently: Newest First">
+          <span>Date</span>
+          <span id="sortIcon" class="sort-icon">↓</span>
+          <span id="sortLabel" class="sort-label">Newest First</span>
+        </button>
+      </div>
+
+      <div class="total-display">
+        <span class="total-label">Total:</span>
+        <span id="totalAmount" class="total-value">₹0.00</span>
+      </div>
+    </div>
+
+    <!-- Table container -->
+    <div class="card">
+      <div id="tableLoader" class="loader hidden"></div>
+      <div class="table-wrapper">
+        <table id="expensesTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Category</th>
+              <th class="col-amount">Amount</th>
+              <th class="col-desc">Description</th>
+            </tr>
+          </thead>
+          <tbody id="expensesBody"></tbody>
+        </table>
+      </div>
+      <div id="pagination" class="pagination"></div>
+    </div>
+
+  </main>
+
+  <!-- ========== ADD EXPENSE MODAL ========== -->
+  <div id="addExpenseModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="closeAddModal" aria-label="Close">&times;</button>
+      <h2 id="addModalTitle">Add Expense</h2>
+
+      <form id="expenseForm" novalidate>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <div class="radio-row">
+            <label class="radio-label">
+              <input type="radio" name="categoryType" value="existing" checked />
+              Existing Category
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="categoryType" value="new" />
+              New Category
+            </label>
+          </div>
+
+          <div id="existingCategoryWrap">
+            <select id="existingCategorySelect" class="form-control">
+              <option value="">— Select a category —</option>
+            </select>
+          </div>
+
+          <div id="newCategoryWrap" class="hidden">
+            <input
+              type="text"
+              id="newCategoryInput"
+              class="form-control"
+              placeholder="e.g. food and drink"
+              autocomplete="off"
+            />
+            <span class="field-hint">Stored as lowercase. Spaces are fine.</span>
+          </div>
+        </div>
+
+        <!-- Amount -->
+        <div class="form-group">
+          <label class="form-label" for="amountInput">Amount (₹)</label>
+          <input
+            type="number"
+            id="amountInput"
+            class="form-control"
+            min="0.01"
+            step="0.01"
+            placeholder="0.00"
+          />
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label class="form-label" for="descriptionInput">Description</label>
+          <textarea
+            id="descriptionInput"
+            class="form-control"
+            rows="3"
+            placeholder="What was this expense for?"
+          ></textarea>
+        </div>
+
+        <!-- Date & Time -->
+        <div class="form-group">
+          <label class="form-label">Date &amp; Time</label>
+          <div class="radio-row">
+            <label class="radio-label">
+              <input type="radio" name="dateType" value="current" checked />
+              Current Time (default)
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="dateType" value="custom" />
+              Custom Time
+            </label>
+          </div>
+
+          <div id="customDateWrap" class="hidden custom-date-row">
+            <div class="form-sub-group">
+              <label class="form-label-small" for="customDateInput">Date</label>
+              <input type="date" id="customDateInput" class="form-control" />
+            </div>
+            <div class="form-sub-group">
+              <label class="form-label-small" for="customTimeInput">Time</label>
+              <input type="time" id="customTimeInput" class="form-control" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancelAddBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitExpenseBtn">Add Expense</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== EXPENSE DETAIL MODAL ========== -->
+  <div id="expenseDetailModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="closeDetailModal" aria-label="Close">&times;</button>
+      <h2 id="detailModalTitle">Expense Details</h2>
+      <div id="expenseDetailContent"></div>
+      <div class="form-actions form-actions-left" style="margin-top:1.5rem">
+        <button class="btn btn-danger" id="deleteExpenseBtn">Delete Expense</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MANAGE CATEGORIES MODAL ========== -->
+  <div id="manageCatModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="manageCatTitle">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="closeManageCatModal" aria-label="Close">&times;</button>
+      <h2 id="manageCatTitle">Manage Categories</h2>
+      <p class="modal-subtitle">Categories with no expenses attached can be deleted here.</p>
+      <div id="inactiveCatList"></div>
+    </div>
+  </div>
+
+  <!-- ========== CONFIRM MODAL ========== -->
+  <div id="confirmModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box modal-box-sm">
+      <h3 id="confirmTitle">Confirm</h3>
+      <p id="confirmMessage" class="confirm-msg"></p>
+      <div class="form-actions">
+        <button class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button class="btn btn-primary" id="confirmOkBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
