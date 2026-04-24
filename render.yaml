@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: expense-tracker
+    env: node
+    buildCommand: cd backend && npm install
+    startCommand: node backend/server.js
+    envVars:
+      - key: MONGO_URI
+        sync: false     # Set this in the Render dashboard to your MongoDB Atlas URI
+      - key: NODE_ENV
+        value: production
