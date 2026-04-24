@@ -329,6 +329,14 @@ function openAddExpenseModal() {
   document.getElementById('existingCategoryWrap').classList.remove('hidden');
   document.getElementById('customDateWrap').classList.add('hidden');
 
+  // If no categories yet, default to new category input
+  const existSel = document.getElementById('existingCategorySelect');
+  if (existSel.options.length <= 1) {
+    document.querySelector('input[name="categoryType"][value="new"]').checked = true;
+    existSel.closest('#existingCategoryWrap').classList.add('hidden');
+    document.getElementById('newCategoryWrap').classList.remove('hidden');
+  }
+
   document.getElementById('addExpenseModal').classList.remove('hidden');
 }
 
