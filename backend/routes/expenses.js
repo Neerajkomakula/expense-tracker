@@ -21,6 +21,9 @@ router.post('/', async (req, res) => {
     if (isNaN(parsedAmount) || parsedAmount <= 0) {
       return res.status(400).json({ error: 'amount must be a positive number.' });
     }
+    if (parsedAmount > 10_000_000) {
+      return res.status(400).json({ error: 'amount cannot exceed ₹1,00,00,000.' });
+    }
 
     const normalizedCategory = category.trim().toLowerCase();
 
