@@ -204,5 +204,11 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="app-footer">
+    <span>Expense Tracker &copy; <span id="footerYear"></span></span>
+  </footer>
+  <script>document.getElementById('footerYear').textContent = new Date().getFullYear();</script>
 </body>
 </html>
