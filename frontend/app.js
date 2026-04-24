@@ -636,6 +636,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // --- Escape key closes any open modal ---
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    ['addExpenseModal', 'expenseDetailModal', 'manageCatModal'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+    });
+  });
+
   // --- Category filter ---
   document.getElementById('categoryFilter').addEventListener('change', (e) => {
     state.currentCategory = e.target.value;
