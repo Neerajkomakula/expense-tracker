@@ -103,6 +103,28 @@ main {
   letter-spacing: 0.5px;
 }
 
+.count-display {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.count-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.count-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
 .total-display {
   margin-left: auto;
   background: var(--surface);

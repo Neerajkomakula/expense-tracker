@@ -271,6 +271,7 @@ async function loadExpenses() {
     renderExpenses(data.expenses);
     renderPagination(data.total, data.totalPages, data.page);
     document.getElementById('totalAmount').textContent = formatAmount(data.totalAmount);
+    document.getElementById('expenseCount').textContent = data.total;
   } catch {
     showToast('Failed to load expenses. Is the server running?', 'error');
   } finally {
