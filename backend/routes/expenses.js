@@ -126,6 +126,20 @@ router.get('/', async (req, res) => {
   }
 });
 
+// GET /expenses/:id — fetch a single expense by ID
+router.get('/:id', async (req, res) => {
+  try {
+    const expense = await Expense.findById(req.params.id);
+    if (!expense) {
+      return res.status(404).json({ error: 'Expense not found.' });
+    }
+    res.json({ expense });
+  } catch (err) {
+    console.error('GET /expenses/:id error:', err);
+    res.status(500).json({ error: 'Internal server error.' });
+  }
+});
+
 // DELETE /expenses/:id
 router.delete('/:id', async (req, res) => {
   try {
